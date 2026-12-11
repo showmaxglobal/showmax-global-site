@@ -549,7 +549,7 @@
         'Service: ' + encodeURIComponent(service || 'Not specified') + '%0A' +
         'Message: ' + encodeURIComponent(message || '—');
       window.open(WA + '?text=' + txt, '_blank');
-      if (window.smxLead) window.smxLead('Contact form');
+      if (window.smxLead) window.smxLead('Contact form', { email: email, phone_number: window.smxLead.e164(phone) });
       var s = $('#formSuccess');
       if (s) {
         s.style.display = 'block';
@@ -567,15 +567,46 @@
    Safely no-ops if the pixel (window.fbq) isn't present. */
 (function leadTracking() {
   'use strict';
+  /* Google Ads conversions (account 706-430-4701). Same three actions as our
+     client setups: WhatsApp Click, Phone Tap, Website Form Submit. Each is set
+     to Count = One in Google Ads, so a repeat tap after the same ad click never
+     double-counts. gtag respects the visitor's cookie choice (consent mode). */
+  var AW = 'AW-18403518784';
+  var ADS = {
+    'WhatsApp': AW + '/JTBDCP29v8odEMDSvcdE',
+    'Phone call': AW + '/VLrCCIC-v8odEMDSvcdE',
+    'Contact form': AW + '/VNc0CPq9v8odEMDSvcdE'
+  };
   var lastAt = {};
-  function lead(channel) {
-    if (typeof window.fbq !== 'function') return;
+  /* user: optional { email, phone_number } for enhanced conversions (form only). */
+  function lead(channel, user) {
     var now = Date.now();
     if (lastAt[channel] && now - lastAt[channel] < 1000) return; // de-dupe rapid repeats
     lastAt[channel] = now;
-    window.fbq('track', 'Lead', { content_name: channel, content_category: 'contact' });
+    try {
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Lead', { content_name: channel, content_category: 'contact' });
+      }
+    } catch (e) { /* never break the page */ }
+    try {
+      if (typeof window.gtag === 'function' && ADS[channel]) {
+        if (user && (user.email || user.phone_number)) {
+          var ud = {};
+          if (user.email) ud.email = String(user.email).trim().toLowerCase();
+          if (user.phone_number) ud.phone_number = user.phone_number;
+          window.gtag('set', 'user_data', ud);
+        }
+        window.gtag('event', 'conversion', { send_to: ADS[channel] });
+      }
+    } catch (e) { /* never break the page */ }
   }
-  window.smxLead = lead; // let the contact-form handler report a Lead on success
+  /* E.164 for enhanced conversions: only when the visitor typed an international number. */
+  lead.e164 = function (raw) {
+    var s = String(raw || '').trim().replace(/^00/, '+');
+    var d = s.replace(/[^\d]/g, '');
+    return s.charAt(0) === '+' && d.length >= 8 && d.length <= 15 ? '+' + d : '';
+  };
+  window.smxLead = lead;
   document.addEventListener('click', function (e) {
     var t = e.target;
     var a = t && t.closest ? t.closest('a[href]') : null;
