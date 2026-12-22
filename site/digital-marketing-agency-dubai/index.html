@@ -7,7 +7,7 @@
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+t.src=v;s=function(){var x=b.getElementsByTagName(e)[0];x.parentNode.insertBefore(t,x)};if(b.readyState==='complete')setTimeout(s,1);else f.addEventListener('load',function(){setTimeout(s,1)})}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 var smxOk=(function(){try{return !navigator.globalPrivacyControl&&localStorage.getItem('smx_consent')==='granted'}catch(e){return false}})();
 if(!smxOk)fbq('consent','revoke');
@@ -194,7 +194,8 @@ fbq('track', 'PageView');
     <div>
       <span class="lp-kicker"><i aria-hidden="true"></i>Google &amp; Meta Ads specialists for Dubai</span>
       <h1>The Dubai digital marketing agency that brings you <span class="hl">enquiries</span>, <em>not just clicks</em></h1>
-      <p class="lp-sub">Google Ads, Meta Ads, social media and SEO for Dubai businesses, run by one senior team. Every call, WhatsApp message and form enquiry is tracked, so you always know what a customer costs you.</p>
+      <script>(function(){try{var q=new URLSearchParams(location.search),k=(q.get('utm_term')||q.get('kw')||'').toLowerCase(),m=[[/google ads|adwords|ppc|pay per click|sem\b|search ads/,'Google Ads','Google Ads management in Dubai','Google Ads'],[/meta|facebook|instagram/,'Meta Ads','Meta Ads for Dubai: Facebook &amp; Instagram','Meta Ads (Instagram & Facebook)'],[/social media|smm/,'social media marketing','Social media marketing for Dubai','Social media management'],[/performance/,'performance marketing','Performance marketing for Dubai',''],[/lead gen/,'lead generation','Lead generation for Dubai businesses','']];for(var i=0;i<m.length;i++)if(m[i][0].test(k)){var h=document.querySelector('.lp-hero h1'),c=document.querySelector('.lp-kicker');h.firstChild.nodeValue='The Dubai '+m[i][1]+' agency that brings you ';c.lastChild.nodeValue=m[i][2].replace('&amp;','&');window.__smxSvc=m[i][3];break}}catch(e){}})();</script>
+      <p class="lp-sub">Google Ads (PPC), Meta Ads on Facebook &amp; Instagram, social media and SEO for Dubai businesses, run by one senior team. Every call, WhatsApp message and form enquiry is tracked, so you always know what a customer costs you.</p>
       <ul class="ticks"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5CB1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Campaigns built around customers ready to buy, not browsers</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5CB1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Conversion tracking set up before a single dirham is spent</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5CB1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Weekly optimisation and plain-English reporting</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5CB1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Your ad accounts stay in your business's name</span></li></ul>
       <div class="lp-price"><strong>From AED 2,500<small style="font-size:.6em;font-weight:600;color:var(--mut)"> / month</small></strong><span>Management fee. Ad spend is paid directly to Google or Meta.</span></div>
       <div class="lp-trust"><span>UAE office · SPC Free Zone, Sharjah</span><span>Google Ads &amp; Meta Ads</span><span>Team in UAE &amp; India</span></div>
@@ -435,5 +436,6 @@ fbq('track', 'PageView');
 </script>
 <script src="/assets/js/pages.js" defer></script>
 <script src="https://app.showmaxglobal.com/t.js" defer></script>
+<script>(function(){var v=window.__smxSvc;if(!v)return;var r=document.querySelector('#lpForm input[name=service][value="'+v.replace(/"/g,'')+'"]');if(r)r.checked=true})();</script>
 </body>
 </html>

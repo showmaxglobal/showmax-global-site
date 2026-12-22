@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
-Allow: /blog/
-Disallow: /privacy.html
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
 
 Sitemap: https://showmaxglobal.com/sitemap.xml
