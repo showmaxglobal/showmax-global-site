@@ -45,6 +45,13 @@
     'Phone call': AW + '/VLrCCIC-v8odEMDSvcdE',
     'Contact form': AW + '/VNc0CPq9v8odEMDSvcdE'
   };
+  /* GA4 key events. Sent only to the GA4 property (send_to), so the Google Ads
+     conversions below are unaffected. No personal details are included. */
+  var GA4 = 'G-W0RM0134RV';
+  var GA4_EVENTS = {
+    'WhatsApp': 'whatsapp_click',
+    'Contact form': 'generate_lead'
+  };
   var lastAt = {};
   /* user: optional { email, phone_number } for enhanced conversions (form only). */
   function lead(channel, user) {
@@ -54,6 +61,11 @@
     try {
       if (typeof window.fbq === 'function') {
         window.fbq('track', 'Lead', { content_name: channel, content_category: 'contact' });
+      }
+    } catch (e) { /* never break the page */ }
+    try {
+      if (typeof window.gtag === 'function' && GA4_EVENTS[channel]) {
+        window.gtag('event', GA4_EVENTS[channel], { send_to: GA4, method: channel });
       }
     } catch (e) { /* never break the page */ }
     try {
